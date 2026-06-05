@@ -1,0 +1,509 @@
+/* =============================================
+   COMPUTADORES CUÁNTICOS — Mobile First CSS
+   Diseño base: pantallas pequeñas (< 576px)
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Orbitron:wght@700;900&display=swap');
+
+/* --- Variables globales --- */
+:root {
+  --clr-bg:        #050d1a;
+  --clr-surface:   #0b1a2f;
+  --clr-card:      #0f2240;
+  --clr-accent:    #00d4ff;
+  --clr-accent2:   #7b5cff;
+  --clr-text:      #cde8ff;
+  --clr-muted:     #6b9ab8;
+  --clr-white:     #ffffff;
+  --radius:        12px;
+  --transition:    0.3s ease;
+  --font-display:  'Orbitron', monospace;
+  --font-body:     'Space Grotesk', sans-serif;
+}
+
+/* --- Reset & base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+}
+
+a {
+  color: var(--clr-accent);
+  text-decoration: none;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1.25rem 2rem;
+  background: linear-gradient(160deg, #051225 0%, #0b1e3d 50%, #06122a 100%);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 6vw, 2.6rem);
+  color: var(--clr-white);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+}
+
+header p {
+  margin-top: 0.75rem;
+  font-size: clamp(0.9rem, 3vw, 1.05rem);
+  color: var(--clr-muted);
+  max-width: 520px;
+}
+
+/* =============================================
+   LAYOUT PRINCIPAL — CSS Grid
+   ============================================= */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   SECCIONES / TARJETAS
+   ============================================= */
+section, article, aside {
+  background: var(--clr-card);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.25rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+section:hover, article:hover, aside:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  box-shadow: 0 4px 32px rgba(0, 212, 255, 0.08);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  color: var(--clr-accent);
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+p + p { margin-top: 0.75rem; }
+strong { color: var(--clr-white); }
+
+em {
+  color: var(--clr-accent2);
+  font-style: normal;
+  font-weight: 600;
+}
+
+ul {
+  list-style: none;
+  margin-top: 0.75rem;
+}
+
+ul li {
+  padding: 0.45rem 0;
+  padding-left: 1.4rem;
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.95rem;
+}
+
+ul li:last-child { border-bottom: none; }
+
+ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--clr-accent);
+  font-size: 0.8rem;
+  top: 0.55rem;
+}
+
+#que-es img {
+  margin: 1.25rem auto 0;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+}
+
+aside#curiosidad {
+  background: linear-gradient(135deg, #0d1e3a, #131040);
+  border-color: rgba(123, 92, 255, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+aside#curiosidad::after {
+  content: '🤯';
+  position: absolute;
+  right: 1rem; top: 0.5rem;
+  font-size: 2.5rem;
+  opacity: 0.15;
+}
+
+aside#curiosidad h2 { color: var(--clr-accent2); }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: var(--clr-surface);
+  color: var(--clr-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(0, 212, 255, 0.1);
+  margin-top: 2rem;
+}
+
+/* =============================================
+   BOOTSTRAP NAVBAR — overrides
+   ============================================= */
+.navbar {
+  background: rgba(5, 13, 26, 0.97) !important;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  padding: 0.6rem 1.25rem;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-family: var(--font-display) !important;
+  font-size: 1rem !important;
+  color: var(--clr-accent) !important;
+  letter-spacing: 0.05em;
+}
+
+.navbar-nav .nav-link {
+  color: var(--clr-text) !important;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.85rem !important;
+  transition: color var(--transition);
+  position: relative;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 0.85rem; right: 0.85rem;
+  height: 2px;
+  background: var(--clr-accent);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+  transform-origin: left;
+}
+
+.navbar-nav .nav-link:hover { color: var(--clr-accent) !important; }
+.navbar-nav .nav-link:hover::after { transform: scaleX(1); }
+
+/* Link "Contacto" destacado en navbar */
+.navbar-nav .nav-link--accent {
+  color: var(--clr-accent) !important;
+  font-weight: 600;
+}
+
+.navbar-toggler { border-color: rgba(0, 212, 255, 0.4) !important; }
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 212, 255, 0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.navbar-collapse {
+  background: rgba(5, 13, 26, 0.98);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0.5rem 0;
+}
+
+/* =============================================
+   FORMULARIO CUÁNTICO — jQuery Validate
+   ============================================= */
+
+.form-section {
+  background: linear-gradient(135deg, #071828 0%, #0d1e3a 50%, #080d1f 100%);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-section::before {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(123, 92, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.form-section__header { margin-bottom: 1.75rem; }
+
+.form-section__header h2 {
+  color: var(--clr-accent);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+}
+
+.form-section__sub {
+  color: var(--clr-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Grid nombre + email */
+.form-row-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+/* Grupos de campo */
+.form-group-q {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.form-label-q {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: 0.4rem;
+}
+
+/* Inputs, select, textarea */
+.form-input-q {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.9rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  width: 100%;
+}
+
+.form-input-q::placeholder { color: rgba(107, 154, 184, 0.55); }
+
+.form-input-q:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
+  background: rgba(0, 212, 255, 0.04);
+}
+
+.form-select-q {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300d4ff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+.form-select-q option {
+  background: #0b1a2f;
+  color: var(--clr-text);
+}
+
+textarea.form-input-q {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Estados de validación jQuery Validate */
+.input-error {
+  border-color: #ff4d6d !important;
+  box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.15) !important;
+}
+
+.input-ok {
+  border-color: #00ffb3 !important;
+  box-shadow: 0 0 0 3px rgba(0, 255, 179, 0.1) !important;
+}
+
+/* Mensaje de error generado por jQuery Validate */
+.form-error-msg {
+  color: #ff6b8a;
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+  display: block;
+  padding-left: 0.2rem;
+  animation: errorFadeIn 0.2s ease;
+}
+
+@keyframes errorFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Botón enviar */
+.form-submit-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.btn-quantum {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(123, 92, 255, 0.15));
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  border-radius: 8px;
+  color: var(--clr-white);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 0.7rem 1.6rem;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.btn-quantum:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(123, 92, 255, 0.25));
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-quantum:active { transform: translateY(0); }
+
+.btn-quantum__icon {
+  font-size: 1rem;
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Mensaje de éxito */
+.form-success {
+  margin-top: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: rgba(0, 255, 179, 0.08);
+  border: 1px solid rgba(0, 255, 179, 0.3);
+  border-radius: 8px;
+  color: #00ffb3;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* =============================================
+   MEDIA QUERIES
+   ============================================= */
+@media (min-width: 576px) {
+  .main-grid { padding: 2rem 1.5rem; gap: 1.75rem; }
+  header { padding: 3.5rem 2rem 2.5rem; }
+
+  #que-es img {
+    float: right;
+    margin: 0 0 1rem 1.5rem;
+    max-width: 260px;
+  }
+
+  #que-es::after { content: ''; display: table; clear: both; }
+
+  .navbar-collapse { background: transparent; padding: 0; }
+
+  .form-row-grid { grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
+}
+
+@media (min-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 2rem;
+    padding: 2.5rem 2rem;
+  }
+
+  #que-es {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  #que-es .text-content { flex: 1; }
+
+  #que-es img {
+    float: none;
+    margin: 0;
+    flex-shrink: 0;
+    width: 280px;
+    max-width: 280px;
+  }
+
+  #como-funciona { grid-column: 1 / 2; }
+  #usos          { grid-column: 2 / 3; }
+  #curiosidad    { grid-column: 1 / -1; }
+  #contacto      { grid-column: 1 / -1; }
+
+  header { padding: 4rem 3rem 3rem; }
+  section, article, aside { padding: 2rem 1.75rem; }
+}
+
+@media (min-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 2fr 1fr;
+    max-width: 1100px;
+    margin: 2rem auto;
+  }
+
+  #que-es        { grid-column: 1 / -1; }
+  #como-funciona { grid-column: 1 / 2; }
+  #usos          { grid-column: 2 / 3; grid-row: 3; }
+  #curiosidad    { grid-column: 2 / 3; grid-row: 4; }
+  #contacto      { grid-column: 1 / -1; }
+
+  .navbar-nav .nav-link { font-size: 0.95rem; }
+}
